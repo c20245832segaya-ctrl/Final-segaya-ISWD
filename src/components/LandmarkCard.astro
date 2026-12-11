@@ -1,0 +1,79 @@
+---
+import type { Landmark } from "../data/landmarks";
+
+interface Props {
+  landmark: Landmark;
+  number?: string;
+  detail?: boolean;
+}
+
+const { landmark, number, detail = false } = Astro.props;
+---
+
+<article class="landmark-item reveal" id={landmark.id}>
+  <a class="landmark-card" href={`/places#${landmark.id}`}>
+    <span class="landmark-image">
+      <img src={landmark.image.src} alt={landmark.image.alt} loading="lazy" decoding="async" />
+      {number && <span class="landmark-number">{number}</span>}
+      <span class="landmark-arrow" aria-hidden="true">
+        <svg viewBox="0 0 20 20"><path d="M5 15 15 5M6 5h9v9" /></svg>
+      </span>
+    </span>
+    <span class="landmark-copy">
+      <span class="eyebrow">{landmark.category}</span>
+      <span class="landmark-title serif">{landmark.name}</span>
+      <span class="landmark-summary">{landmark.summary}</span>
+      {detail && <span class="landmark-description">{landmark.description}</span>}
+    </span>
+  </a>
+  {landmark.image.source && landmark.image.license && landmark.image.licenseUrl ? (
+    <a
+      class="photo-credit"
+      href={landmark.image.source}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Photo by ${landmark.image.credit}, ${landmark.image.license}; view source`}
+    >
+      Photo: {landmark.image.credit} / <span>{landmark.image.license}</span>
+    </a>
+  ) : (
+    <span class="photo-credit photo-credit--illustration">{landmark.image.credit}</span>
+  )}
+</article>
+
+<style>
+  .landmark-item {
+    display: flex;
+    min-width: 0;
+    height: 100%;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    transition: border-color .2s ease;
+  }
+  .landmark-card {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    text-decoration: none;
+  }
+  .landmark-item:hover { border-color: var(--accent); }
+  .landmark-image { position: relative; display: block; aspect-ratio: 1.55; overflow: hidden; background: var(--bg-alt); }
+  .landmark-image::after { position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgb(26 22 20 / 30%)); content: ""; pointer-events: none; }
+  .landmark-image img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+  .landmark-card:hover .landmark-image img { transform: scale(1.035); }
+  .landmark-number, .landmark-arrow { position: absolute; z-index: 1; top: .8rem; display: grid; min-width: 34px; height: 34px; place-items: center; background: var(--bg); color: var(--accent); }
+  .landmark-number { left: .8rem; font-size: .72rem; letter-spacing: .08em; }
+  .landmark-arrow { right: .8rem; width: 34px; }
+  .landmark-arrow svg { width: 16px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5; }
+  .landmark-copy { display: flex; flex: 1; align-items: flex-start; flex-direction: column; padding: 1.2rem; }
+  .landmark-copy .eyebrow { margin: 0 0 .4rem; font-size: .63rem; }
+  .landmark-title { margin-bottom: .6rem; font-size: 1.4rem; line-height: 1.12; }
+  .landmark-summary, .landmark-description { color: var(--text-muted); font-size: .82rem; }
+  .landmark-description { margin-top: .75rem; }
+  .photo-credit { display: block; padding: .55rem .75rem; border-top: 1px solid var(--border); background: var(--surface); color: var(--text-muted); font-size: .62rem; line-height: 1.4; text-decoration: none; }
+  .photo-credit span { color: var(--accent); }
+  .photo-credit:hover { text-decoration: underline; text-underline-offset: 2px; }
+  .photo-credit--illustration { color: var(--text-muted); }
+</style>

@@ -1,79 +1,47 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import FestivalCard from "../components/FestivalCard.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Section from "../components/Section.astro";
+import { festivals } from "../data/festivals";
 ---
 
 <BaseLayout
   title="Festivals"
-  description="Learn about Dinagyang Festival and Paraw Regatta, two cultural celebrations associated with Iloilo City."
+  description="Learn about Dinagyang Festival, Paraw Regatta, Jaro Fiesta, and Molo Fiesta in Iloilo City."
 >
-  <section class="page-hero section-padding">
-    <div class="site-container page-hero-inner">
-      <p class="eyebrow">Iloilo City · Festivals</p>
-      <h1 class="serif">Tradition, shared<br />with <em>joy.</em></h1>
-      <p class="lede">Festivals bring people together through culture, creativity, and community. Meet two celebrations that make Iloilo’s calendar distinctive.</p>
+  <PageHeader
+    eyebrow="Iloilo City | Festivals"
+    title="Tradition, shared"
+    highlight="with joy."
+    description="Festivals bring people together through culture, creativity, and community. Meet celebrations that make Iloilo's calendar distinctive."
+  />
+
+  <Section eyebrow="Four ways to celebrate" title="The city in celebration." id="festivals" tone="alternate">
+    <div class="festival-grid">
+      {festivals.map((festival, index) => (
+        <FestivalCard festival={festival} number={String(index + 1).padStart(2, "0")} />
+      ))}
     </div>
-  </section>
-  <section class="festival-list section-padding">
-    <div class="site-container">
-      <article id="dinagyang" class="festival-row">
-        <div class="festival-number">01 <span>Festival</span></div>
-        <div class="festival-content">
-          <p class="eyebrow">A city celebration</p>
-          <h2 class="serif">Dinagyang<br /><em>Festival</em></h2>
-          <p>Dinagyang is one of Iloilo’s best-known festivals. It is a vibrant part of the city’s cultural life and a reason to learn more about the traditions and community behind the celebration.</p>
-        </div>
-        <div class="festival-mark dinagyang-mark" aria-hidden="true"><span></span><i></i><b></b></div>
-      </article>
-      <article id="paraw-regatta" class="festival-row">
-        <div class="festival-number">02 <span>Festival</span></div>
-        <div class="festival-content">
-          <p class="eyebrow">A celebration on the water</p>
-          <h2 class="serif">Paraw<br /><em>Regatta</em></h2>
-          <p>Paraw Regatta celebrates Iloilo’s connection to the sea and sailing. It offers another perspective on the city’s heritage: one shaped by water, movement, and shared celebration.</p>
-        </div>
-        <div class="festival-mark paraw-mark" aria-hidden="true"><span></span><i></i><b></b></div>
-      </article>
-      <p class="visitor-note">Festival dates, schedules, and visitor arrangements can change. Check official event and local government channels when planning a visit.</p>
-    </div>
-  </section>
+    <p class="visitor-note">Festival dates, schedules, and visitor arrangements can change. Check official event and local government channels when planning a visit.</p>
+  </Section>
+
   <section class="festival-cta">
-    <div class="site-container festival-cta-inner">
-      <p class="serif">Make room for<br />the stories behind the celebration.</p>
-      <a class="button button-light" href="/about">About this guide <span aria-hidden="true">↗</span></a>
+    <div class="site-container festival-cta-inner reveal">
+      <p class="serif">Want to share your own<br />Iloilo story?</p>
+      <a class="button button-light" href="/contact">Share your story <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .page-hero { background: var(--bg-alt); }
-  .page-hero-inner { padding-block: 1rem; }
-  .page-hero h1 { max-width: 850px; margin: 1.2rem 0; font-size: clamp(3.8rem, 8vw, 7rem); line-height: .97; letter-spacing: -.065em; }
-  .page-hero h1 em, .festival-content h2 em { color: var(--accent); font-weight: 400; }
-  .lede { max-width: 590px; color: var(--text-muted); font-size: 1.1rem; }
-  .festival-row { display: grid; grid-template-columns: 100px 1fr .8fr; align-items: center; gap: 2rem; padding-block: 3.5rem; border-bottom: 1px solid var(--border); scroll-margin-top: 2rem; }
-  .festival-number { color: var(--accent); font-size: .85rem; }
-  .festival-number span { display: block; margin-top: .4rem; color: var(--text-muted); font-size: .65rem; letter-spacing: .12em; text-transform: uppercase; }
-  .festival-content h2 { margin: .65rem 0 1rem; font-size: clamp(3rem, 5.5vw, 5rem); line-height: .92; letter-spacing: -.055em; }
-  .festival-content > p:not(.eyebrow) { max-width: 500px; color: var(--text-muted); }
-  .festival-mark { position: relative; min-height: 280px; overflow: hidden; background: var(--espresso); }
-  .dinagyang-mark span { position: absolute; top: 17%; left: 25%; width: 50%; aspect-ratio: 1; border: 1px solid #d4af37; border-radius: 50%; }
-  .dinagyang-mark span::before, .dinagyang-mark span::after { position: absolute; inset: 14%; border: 1px solid #d4af37; border-radius: 50%; content: ""; }
-  .dinagyang-mark span::after { inset: 30%; border: 0; background: var(--accent); }
-  .dinagyang-mark i, .dinagyang-mark b { position: absolute; top: 49%; left: 8%; width: 84%; height: 1px; background: #fdfbf7; transform: rotate(45deg); }
-  .dinagyang-mark b { transform: rotate(-45deg); }
-  .paraw-mark { background: #e8d9c6; }
-  .paraw-mark span { position: absolute; top: 15%; left: 15%; width: 1px; height: 67%; background: var(--espresso); }
-  .paraw-mark i { position: absolute; top: 20%; left: 17%; width: 50%; height: 45%; background: #fdfbf7; clip-path: polygon(0 0, 100% 100%, 0 100%); }
-  .paraw-mark b { position: absolute; top: 24%; left: 19%; width: 48%; height: 42%; background: var(--accent); clip-path: polygon(0 0, 0 100%, 100% 100%); opacity: .8; }
+  .festival-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
   .visitor-note { margin-top: 2rem; color: var(--text-muted); font-size: .82rem; }
-  .festival-cta { padding-block: 3rem; background: var(--espresso); color: #fdfbf7; }
+  .festival-cta { padding-block: 3rem; background: #4a3b32; color: #fdfbf7; }
   .festival-cta-inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
   .festival-cta-inner p { margin: 0; font-size: 2rem; line-height: 1.15; }
-  .button-light { border-color: #fdfbf7; background: #fdfbf7; color: var(--espresso); }
+  .button-light { border-color: #fdfbf7; background: #fdfbf7; color: #4a3b32; }
   .button-light:hover { color: #fdfbf7; }
-  @media (max-width: 760px) {
-    .festival-row { grid-template-columns: 55px 1fr; gap: 1rem; }
-    .festival-mark { min-height: 220px; grid-column: 2; }
-  }
+  @media (max-width: 700px) { .festival-grid { grid-template-columns: 1fr; } }
   @media (max-width: 500px) { .festival-cta-inner { align-items: flex-start; flex-direction: column; } }
 </style>

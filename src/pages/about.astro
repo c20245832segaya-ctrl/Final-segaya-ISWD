@@ -1,42 +1,37 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Section from "../components/Section.astro";
 ---
 
 <BaseLayout
   title="About this guide"
   description="Learn about HER-12, a cultural guide to Iloilo City, Iloilo, focused on Calle Real, heritage churches, landmarks, and festivals."
 >
-  <section class="page-hero section-padding">
-    <div class="site-container page-hero-inner">
-      <p class="eyebrow">HER-12 · Iloilo City, Iloilo</p>
-      <h1 class="serif">A guide to the places<br />and traditions that make<br />Iloilo <em>Iloilo.</em></h1>
-      <p class="lede">HER-12 brings together a few meaningful starting points for discovering the city’s built heritage, river life, and cultural celebrations.</p>
-    </div>
-  </section>
-  <section class="story section-padding">
-    <div class="site-container story-grid">
+  <PageHeader
+    eyebrow="HER-12 · Iloilo City, Iloilo"
+    title="A guide to the places and traditions that make"
+    highlight="Iloilo."
+    description="HER-12 brings together a few meaningful starting points for discovering the city’s built heritage, river life, and cultural celebrations."
+  />
+  <Section eyebrow="What this guide is about" title="Heritage is a living conversation.">
+    <div class="story-grid reveal">
       <div class="story-stamp" aria-hidden="true"><span>12</span><small>Iloilo City · Cultural Guide</small></div>
       <div class="story-copy">
-        <p class="eyebrow">What this guide is about</p>
-        <h2 class="serif">Heritage is a living<br /><em>conversation.</em></h2>
         <p>Our starting point is Calle Real and the city’s heritage churches, including Molo Church and Jaro Cathedral. These landmarks sit alongside the Iloilo River Esplanade and the shared energy of Dinagyang Festival and Paraw Regatta.</p>
         <p>This guide is here to help you explore with curiosity: notice the places, learn about their stories, and make room for the traditions and everyday life that continue to shape Iloilo.</p>
       </div>
     </div>
-  </section>
-  <section class="principles section-padding">
-    <div class="site-container">
-      <p class="eyebrow">A few ways to explore</p>
-      <h2 class="serif">Take your time.<br /><em>Look closer.</em></h2>
-      <div class="principle-grid">
-        <article><span>01</span><h3 class="serif">Notice the details</h3><p>Give yourself time to look at the streets, buildings, and public spaces around you.</p></article>
-        <article><span>02</span><h3 class="serif">Respect living places</h3><p>Churches and cultural sites are part of community life. Follow local guidance when visiting.</p></article>
-        <article><span>03</span><h3 class="serif">Check before you go</h3><p>Festival dates, access, and visitor arrangements can change. Confirm details through official local sources.</p></article>
-      </div>
+  </Section>
+  <Section eyebrow="A few ways to explore" title="Take your time. Look closer." tone="alternate">
+    <div class="principle-grid">
+      <article class="reveal"><span>01</span><h3 class="serif">Notice the details</h3><p>Give yourself time to look at the streets, buildings, and public spaces around you.</p></article>
+      <article class="reveal"><span>02</span><h3 class="serif">Respect living places</h3><p>Churches and cultural sites are part of community life. Follow local guidance when visiting.</p></article>
+      <article class="reveal"><span>03</span><h3 class="serif">Check before you go</h3><p>Festival dates, access, and visitor arrangements can change. Confirm details through official local sources.</p></article>
     </div>
-  </section>
+  </Section>
   <section class="about-cta">
-    <div class="site-container cta-inner">
+    <div class="site-container cta-inner reveal">
       <p class="serif">Ready to explore<br />Iloilo City?</p>
       <a class="button" href="/places">See the landmarks <span aria-hidden="true">↗</span></a>
     </div>
@@ -44,18 +39,11 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 </BaseLayout>
 
 <style>
-  .page-hero { background: var(--bg-alt); }
-  .page-hero-inner { padding-block: 1rem; }
-  .page-hero h1 { max-width: 1000px; margin: 1.2rem 0; font-size: clamp(3.5rem, 8vw, 6.7rem); line-height: .97; letter-spacing: -.065em; }
-  .page-hero h1 em, h2 em { color: var(--accent); font-weight: 400; }
-  .lede { max-width: 590px; color: var(--text-muted); font-size: 1.1rem; }
   .story-grid { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: 5rem; }
   .story-stamp { display: flex; min-height: 340px; align-items: center; justify-content: center; flex-direction: column; gap: 1rem; background: var(--espresso); color: #fdfbf7; }
   .story-stamp span { display: grid; width: 138px; aspect-ratio: 1; place-items: center; border: 1px solid #d4af37; border-radius: 50%; color: #d4af37; font-family: var(--font-display); font-size: 3.3rem; }
   .story-stamp small { color: #d7c9b9; font-size: .65rem; letter-spacing: .16em; text-transform: uppercase; }
-  .story-copy h2, .principles h2 { margin: .7rem 0 1.2rem; font-size: clamp(2.8rem, 5vw, 4.6rem); line-height: 1; letter-spacing: -.055em; }
   .story-copy > p:not(.eyebrow) { color: var(--text-muted); }
-  .principles { background: var(--bg-alt); }
   .principle-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 3rem; }
   .principle-grid article { padding: 1.5rem; border-top: 1px solid var(--border); }
   .principle-grid article > span { color: var(--accent); font-size: .75rem; }

@@ -4,20 +4,25 @@
 
 :root {
   --bg: #fdfbf7; --bg-alt: #f5efe6; --surface: #ffffff;
-  --text: #2a2320; --text-muted: #6b5f55; --border: #e4dcd2; --accent: #e34234;
+  --text: #2a2320; --text-muted: #6b5f55; --border: #e4dcd2; --accent: #c7372b;
+  --accent-foreground: #ffffff;
+  --success: #26734d;
+  --heritage-stone: #a89f91; --espresso: #4a3b32;
   --font-display: "Playfair Display", Georgia, serif;
   --font-body: "Inter", system-ui, sans-serif;
 }
 .dark {
   --bg: #1a1614; --bg-alt: #221d1a; --surface: #2a2421;
   --text: #f5efe6; --text-muted: #b8aba0; --border: #3a322c; --accent: #f26a5c;
+  --accent-foreground: #1a1614;
+  --success: #8bd5a8;
 }
 
 @theme inline {
   /* HER-12 palette */
-  --color-heritage-stone: #a89f91;
-  --color-espresso: #4a3b32;
-  --color-vermilion: #e34234;
+  --color-heritage-stone: var(--heritage-stone);
+  --color-espresso: var(--espresso);
+  --color-vermilion: var(--accent);
   --color-gold: #d4af37;
 
   --color-bg: var(--bg);
@@ -47,7 +52,7 @@ body {
 }
 a { color: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
-::selection { background: var(--accent); color: #fff; }
+::selection { background: var(--accent); color: var(--accent-foreground); }
 
 .site-container { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
 .eyebrow {
@@ -69,7 +74,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   border: 1px solid var(--accent);
   border-radius: 2px;
   background: var(--accent);
-  color: white;
+  color: var(--accent-foreground);
   font-size: .9rem;
   font-weight: 650;
   text-decoration: none;

@@ -4,6 +4,7 @@ const links = [
   { href: "/places", label: "Places" },
   { href: "/festivals", label: "Festivals" },
   { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
 ];
 const currentPath = Astro.url.pathname;
 ---
@@ -22,7 +23,7 @@ const currentPath = Astro.url.pathname;
       {links.map(({ href, label }) => (
         <a href={href} aria-current={currentPath === href ? "page" : undefined}>{label}</a>
       ))}
-      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode" aria-pressed="false">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M20.2 15.4A8.4 8.4 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z" />
         </svg>

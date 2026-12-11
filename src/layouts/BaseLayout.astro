@@ -1,0 +1,73 @@
+---
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#fdfbf7" />
+    <title>{title} | Iloilo Heritage Guide</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <Header />
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      const themeButton = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
+      const menuButton = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+      const navigation = document.querySelector<HTMLElement>("[data-site-navigation]");
+
+      if (themeButton) {
+        themeButton.addEventListener("click", () => {
+          const isDark = document.documentElement.classList.toggle("dark");
+          themeButton.setAttribute("aria-pressed", String(isDark));
+          localStorage.setItem("theme", isDark ? "dark" : "light");
+        });
+
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const savedTheme = localStorage.getItem("theme");
+        const startDark = savedTheme ? savedTheme === "dark" : prefersDark;
+        document.documentElement.classList.toggle("dark", startDark);
+        themeButton.setAttribute("aria-pressed", String(startDark));
+      }
+
+      if (menuButton && navigation) {
+        menuButton.addEventListener("click", () => {
+          const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+          menuButton.setAttribute("aria-expanded", String(!isOpen));
+          navigation.dataset.open = String(!isOpen);
+        });
+      }
+    </script>
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: fixed;
+    z-index: 20;
+    top: 1rem;
+    left: 1rem;
+    padding: .7rem 1rem;
+    transform: translateY(-160%);
+    background: var(--text);
+    color: var(--bg);
+  }
+  .skip-link:focus { transform: translateY(0); }
+</style>

@@ -1,0 +1,91 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const places = [
+  {
+    id: "calle-real",
+    number: "01",
+    title: "Calle Real Heritage Zone",
+    category: "Heritage district",
+    description: "Begin with Calle Real, a historic zone that offers a window into Iloilo City’s built heritage. Take time to notice the streetscape and the character of the surrounding buildings.",
+  },
+  {
+    id: "molo-church",
+    number: "02",
+    title: "Molo Church",
+    category: "Heritage church",
+    description: "Molo Church is one of the city’s best-known heritage landmarks. Include it in a visit that makes space for both the architecture and the life of the surrounding community.",
+  },
+  {
+    id: "jaro-cathedral",
+    number: "03",
+    title: "Jaro Cathedral",
+    category: "Cathedral",
+    description: "Jaro Cathedral is another landmark stop on an Iloilo heritage visit. Follow local guidance and be mindful that this is an active place of worship.",
+  },
+  {
+    id: "river-esplanade",
+    number: "04",
+    title: "Iloilo River Esplanade",
+    category: "Riverside public space",
+    description: "The Iloilo River Esplanade brings the river into the experience of the city. It offers a different pace and perspective alongside the heritage district and churches.",
+  },
+];
+---
+
+<BaseLayout
+  title="Places to explore"
+  description="Explore Calle Real Heritage Zone, Molo Church, Jaro Cathedral, and the Iloilo River Esplanade."
+>
+  <section class="page-hero section-padding">
+    <div class="site-container page-hero-inner">
+      <p class="eyebrow">Iloilo City · Places</p>
+      <h1 class="serif">A city worth<br />looking <em>closer at.</em></h1>
+      <p class="lede">From the character of Calle Real to the quiet of a church visit and the open riverfront, start exploring at your own pace.</p>
+    </div>
+  </section>
+  <section class="places-list section-padding">
+    <div class="site-container">
+      {places.map((place) => (
+        <article id={place.id} class="place-row">
+          <span class="place-number">{place.number}</span>
+          <div>
+            <p class="eyebrow">{place.category}</p>
+            <h2 class="serif">{place.title}</h2>
+          </div>
+          <p class="place-description">{place.description}</p>
+        </article>
+      ))}
+      <p class="visitor-note">Visitor information and opening arrangements may change. Check with local or official sources before your visit.</p>
+    </div>
+  </section>
+  <section class="places-cta">
+    <div class="site-container places-cta-inner">
+      <div><p class="eyebrow">Continue exploring</p><p class="serif">See Iloilo in celebration.</p></div>
+      <a class="button" href="/festivals">Discover festivals <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero { background: var(--bg-alt); }
+  .page-hero-inner { padding-block: 1rem; }
+  .page-hero h1 { max-width: 850px; margin: 1.2rem 0; font-size: clamp(3.6rem, 8vw, 7rem); line-height: .97; letter-spacing: -.065em; }
+  .page-hero h1 em { color: var(--accent); font-weight: 400; }
+  .lede { max-width: 590px; color: var(--text-muted); font-size: 1.1rem; }
+  .place-row { display: grid; grid-template-columns: 50px .9fr 1.1fr; gap: 1.5rem; align-items: start; padding-block: 2.3rem; border-bottom: 1px solid var(--border); scroll-margin-top: 2rem; }
+  .place-number { padding-top: .2rem; color: var(--accent); font-size: .75rem; letter-spacing: .1em; }
+  .place-row .eyebrow { margin: 0 0 .6rem; }
+  .place-row h2 { margin: 0; font-size: clamp(1.8rem, 3.5vw, 2.7rem); line-height: 1.05; letter-spacing: -.04em; }
+  .place-description { max-width: 520px; margin: .1rem 0 0; color: var(--text-muted); }
+  .visitor-note { margin-top: 2rem; color: var(--text-muted); font-size: .82rem; }
+  .places-cta { padding-block: 2.5rem; background: var(--bg-alt); }
+  .places-cta-inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+  .places-cta-inner p { margin: 0; }
+  .places-cta-inner .serif { margin-top: .35rem; font-size: 1.8rem; }
+  @media (max-width: 700px) {
+    .place-row { grid-template-columns: 38px 1fr; gap: .5rem 1rem; }
+    .place-description { grid-column: 2; }
+  }
+  @media (max-width: 480px) { .places-cta-inner { align-items: flex-start; flex-direction: column; } }
+</style>

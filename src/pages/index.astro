@@ -1,83 +1,87 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+const landmarks = [
+  { name: "Calle Real Heritage Zone", detail: "A historic city streetscape and a natural place to begin exploring Iloilo’s built heritage.", number: "01", href: "/places#calle-real" },
+  { name: "Molo Church", detail: "One of Iloilo City’s best-known heritage churches, in the heart of Molo.", number: "02", href: "/places#molo-church" },
+  { name: "Jaro Cathedral", detail: "A landmark cathedral and an important stop on a city heritage visit.", number: "03", href: "/places#jaro-cathedral" },
+  { name: "Iloilo River Esplanade", detail: "A riverside public space offering another way to experience the city.", number: "04", href: "/places#river-esplanade" },
+];
 ---
 
 <BaseLayout
-  title="Stories built to last"
-  description="Heritage Works creates thoughtful identities and digital experiences rooted in the stories that matter."
+  title="Iloilo City, told in stone, sea & celebration"
+  description="Discover Iloilo City through Calle Real, Molo Church, Jaro Cathedral, the Iloilo River Esplanade, Dinagyang Festival, and Paraw Regatta."
 >
   <section class="hero">
     <div class="site-container hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">Independent creative studio · Est. 2012</p>
-        <h1 class="serif">Stories built<br />to <em>last.</em></h1>
-        <p class="hero-intro">We help culture-minded people bring the past into conversation with the future — with clarity, character, and care.</p>
+        <p class="eyebrow">HER-12 · Iloilo City, Iloilo</p>
+        <h1 class="serif">A city told<br />in <em>many stories.</em></h1>
+        <p class="hero-intro">Walk through heritage streets and churches. Follow the river. Feel the city come alive in its festivals. Begin your cultural guide to Iloilo here.</p>
         <div class="hero-actions">
-          <a class="button" href="/services">Explore our work <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="/about">Get to know us <span aria-hidden="true">→</span></a>
+          <a class="button" href="/places">Explore the landmarks <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="/festivals">Discover the festivals <span aria-hidden="true">→</span></a>
         </div>
       </div>
-      <div class="hero-art" role="img" aria-label="Abstract warm-toned layers inspired by the texture of archival paper">
+      <div class="hero-art" role="img" aria-label="Abstract illustration inspired by Iloilo heritage architecture and warm stone">
         <div class="art-sun"></div>
         <div class="art-arch art-arch-back"></div>
         <div class="art-arch art-arch-front"></div>
-        <span class="art-caption">A living sense<br />of place</span>
-        <span class="art-index">HW—01 / 04</span>
+        <span class="art-caption">Iloilo City<br />Iloilo, Philippines</span>
+        <span class="art-index">HER—12 / 01</span>
       </div>
     </div>
     <div class="site-container hero-foot">
-      <span>Strategy · Identity · Digital</span>
-      <span>Based everywhere. Rooted in good stories.</span>
+      <span>Heritage · Churches · Festivals</span>
+      <span>A cultural guide to the city</span>
     </div>
   </section>
 
-  <section class="intro section-padding">
-    <div class="site-container intro-grid">
-      <p class="eyebrow">A little about us</p>
-      <div>
-        <h2 class="serif">The best way forward<br />starts with <em>knowing where<br />you come from.</em></h2>
-        <div class="intro-bottom">
-          <p>Heritage is not a thing to keep behind glass. It is a living resource — full of ideas, voices, and possibility. We make it easier for people to connect with it.</p>
-          <a class="text-link" href="/about">Meet Heritage Works <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="services section-padding">
+  <section class="landmarks section-padding">
     <div class="site-container">
       <div class="section-heading">
-        <div><p class="eyebrow">What we bring to the table</p><h2 class="serif">Meaningful work.<br /><em>Made together.</em></h2></div>
-        <a class="text-link" href="/services">All our services <span aria-hidden="true">→</span></a>
+        <div>
+          <p class="eyebrow">Start with a sense of place</p>
+          <h2 class="serif">Landmarks that<br />hold <em>stories.</em></h2>
+        </div>
+        <a class="text-link" href="/places">See all four places <span aria-hidden="true">→</span></a>
       </div>
-      <div class="service-grid">
-        <article class="service-card">
-          <span class="service-number">01</span>
-          <h3 class="serif">Find your story</h3>
-          <p>Research, strategy, and positioning that uncover what makes your work matter — and who needs to hear about it.</p>
-          <a href="/services#strategy" aria-label="Learn about story and strategy services">Learn more <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="service-card">
-          <span class="service-number">02</span>
-          <h3 class="serif">Give it a voice</h3>
-          <p>A distinctive identity and language system that feels true to your roots and ready for what is next.</p>
-          <a href="/services#identity" aria-label="Learn about identity and design services">Learn more <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="service-card">
-          <span class="service-number">03</span>
-          <h3 class="serif">Bring it to life</h3>
-          <p>Digital experiences that invite people in, make discovery intuitive, and keep the conversation going.</p>
-          <a href="/services#digital" aria-label="Learn about digital experience services">Learn more <span aria-hidden="true">↗</span></a>
-        </article>
+      <div class="landmark-grid">
+        {landmarks.map((place) => (
+          <a class="landmark-card" href={place.href}>
+            <span class="landmark-number">{place.number}</span>
+            <span class="landmark-arrow" aria-hidden="true">↗</span>
+            <h3 class="serif">{place.name}</h3>
+            <p>{place.detail}</p>
+          </a>
+        ))}
       </div>
     </div>
   </section>
 
-  <section class="closing section-padding">
-    <div class="site-container closing-inner">
-      <p class="eyebrow">Have a good story to tell?</p>
-      <h2 class="serif">Let’s make it<br /><em>matter.</em></h2>
-      <a class="button button-light" href="/contact">Start a conversation <span aria-hidden="true">↗</span></a>
+  <section class="festivals section-padding">
+    <div class="site-container festivals-grid">
+      <div class="festival-art" aria-hidden="true">
+        <span class="festival-disc"></span>
+        <span class="festival-line festival-line-one"></span>
+        <span class="festival-line festival-line-two"></span>
+        <span class="festival-label">Tradition<br />in motion</span>
+      </div>
+      <div class="festival-copy">
+        <p class="eyebrow">The city in celebration</p>
+        <h2 class="serif">A culture that<br />moves with <em>joy.</em></h2>
+        <p>Dinagyang Festival and Paraw Regatta are part of Iloilo’s vibrant cultural calendar. Discover the celebrations, then check official local channels for current dates and visitor information.</p>
+        <a class="button" href="/festivals">Meet the festivals <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-band section-padding">
+    <div class="site-container about-band-inner">
+      <p class="eyebrow">About this guide · HER-12</p>
+      <h2 class="serif">From Calle Real to the riverbank,<br />there’s more than one way to <em>know a city.</em></h2>
+      <a class="text-link" href="/about">Read about the guide <span aria-hidden="true">→</span></a>
     </div>
   </section>
 </BaseLayout>
@@ -86,7 +90,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   .hero { overflow: hidden; border-bottom: 1px solid var(--border); }
   .hero-grid { display: grid; min-height: 610px; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 4rem; padding-block: 4rem; }
   .hero-copy { position: relative; z-index: 1; padding-block: 2rem; }
-  .hero h1 { margin: 1.1rem 0; font-size: clamp(4.5rem, 9.5vw, 8rem); line-height: .87; letter-spacing: -.075em; }
+  .hero h1 { margin: 1.1rem 0; font-size: clamp(4.3rem, 9.2vw, 7.6rem); line-height: .88; letter-spacing: -.075em; }
   .hero h1 em, h2 em { color: var(--accent); font-weight: 400; }
   .hero-intro { max-width: 470px; margin-block: 1.8rem; color: var(--text-muted); font-size: 1.08rem; }
   .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
@@ -102,39 +106,41 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   .art-caption { top: 8%; left: 8%; }
   .art-index { right: 7%; bottom: 6%; }
   .hero-foot { display: flex; justify-content: space-between; gap: 1rem; padding-block: 1.2rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; }
-  .intro-grid { display: grid; grid-template-columns: .7fr 1.3fr; gap: 2rem; }
-  .intro h2, .section-heading h2 { margin: 0; font-size: clamp(2.6rem, 5vw, 4.8rem); line-height: 1.02; letter-spacing: -.055em; }
-  .intro-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; margin-top: 2.2rem; }
-  .intro-bottom p { max-width: 460px; margin: 0; color: var(--text-muted); }
-  .intro-bottom .text-link { flex: 0 0 auto; }
-  .services { background: var(--bg-alt); }
+  .landmarks { background: var(--bg-alt); }
   .section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; margin-bottom: 3rem; }
-  .section-heading h2 { margin-top: .8rem; }
-  .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-  .service-card { min-height: 285px; padding: 1.6rem; border: 1px solid var(--border); background: var(--surface); }
-  .service-number { color: var(--accent); font-size: .72rem; letter-spacing: .12em; }
-  .service-card h3 { margin: 1.8rem 0 .65rem; font-size: 1.8rem; }
-  .service-card p { color: var(--text-muted); font-size: .91rem; }
-  .service-card a { display: inline-block; margin-top: .8rem; color: var(--text); font-size: .8rem; font-weight: 650; text-decoration: none; }
-  .service-card a span { color: var(--accent); }
-  .closing { background: var(--espresso); color: #fdfbf7; }
-  .closing-inner { text-align: center; }
-  .closing .eyebrow { color: #d7c9b9; }
-  .closing h2 { margin: 1rem 0 2rem; font-size: clamp(3.6rem, 8vw, 6.5rem); line-height: .95; letter-spacing: -.06em; }
-  .closing h2 em { color: #f26a5c; }
-  .button-light { border-color: #fdfbf7; background: #fdfbf7; color: var(--espresso); }
-  .button-light:hover { color: #fdfbf7; }
-  @media (max-width: 760px) {
+  .section-heading h2, .festival-copy h2 { margin: .8rem 0 0; font-size: clamp(2.8rem, 5vw, 4.8rem); line-height: 1; letter-spacing: -.055em; }
+  .landmark-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; }
+  .landmark-card { position: relative; min-height: 255px; padding: 1.35rem; border: 1px solid var(--border); background: var(--surface); text-decoration: none; transition: transform .2s ease, border-color .2s ease; }
+  .landmark-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .landmark-number { color: var(--accent); font-size: .72rem; letter-spacing: .12em; }
+  .landmark-arrow { position: absolute; top: 1.1rem; right: 1.2rem; color: var(--accent); }
+  .landmark-card h3 { margin: 2.4rem 0 .6rem; font-size: 1.45rem; line-height: 1.12; }
+  .landmark-card p { margin: 0; color: var(--text-muted); font-size: .82rem; }
+  .festivals-grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: clamp(3rem, 8vw, 7rem); }
+  .festival-art { position: relative; min-height: 380px; overflow: hidden; background: var(--espresso); }
+  .festival-disc { position: absolute; top: 14%; left: 20%; width: 60%; aspect-ratio: 1; border: 1px solid #d4af37; border-radius: 50%; }
+  .festival-disc::before, .festival-disc::after { position: absolute; inset: 12%; border: 1px solid rgb(212 175 55 / 60%); border-radius: 50%; content: ""; }
+  .festival-disc::after { inset: 25%; background: var(--accent); border: 0; }
+  .festival-line { position: absolute; z-index: 1; top: 50%; left: 0; width: 100%; height: 1px; background: #fdfbf7; transform: rotate(-32deg); }
+  .festival-line-two { transform: rotate(32deg); }
+  .festival-label { position: absolute; right: 8%; bottom: 7%; color: #fdfbf7; font-size: .68rem; letter-spacing: .12em; line-height: 1.5; text-align: right; text-transform: uppercase; }
+  .festival-copy > p:not(.eyebrow) { max-width: 510px; margin-block: 1.4rem 1.8rem; color: var(--text-muted); }
+  .about-band { background: var(--bg-alt); text-align: center; }
+  .about-band h2 { margin: 1rem 0 1.6rem; font-size: clamp(2.3rem, 5vw, 4.2rem); line-height: 1.05; letter-spacing: -.05em; }
+  @media (max-width: 900px) {
+    .landmark-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero-grid { gap: 2rem; }
+  }
+  @media (max-width: 700px) {
     .hero-grid { min-height: auto; grid-template-columns: 1fr; gap: 2rem; padding-block: 3.5rem; }
     .hero-art { min-height: 320px; }
-    .intro-grid { grid-template-columns: 1fr; gap: 1rem; }
-    .service-grid { grid-template-columns: 1fr; }
-    .service-card { min-height: 0; }
+    .festivals-grid { grid-template-columns: 1fr; gap: 2rem; }
   }
   @media (max-width: 540px) {
-    .hero h1 { font-size: clamp(4rem, 19vw, 6rem); }
-    .hero-foot { flex-direction: column; }
-    .intro-bottom, .section-heading { align-items: flex-start; flex-direction: column; }
+    .hero h1 { font-size: clamp(3.9rem, 18vw, 5.7rem); }
+    .hero-foot, .section-heading { align-items: flex-start; flex-direction: column; }
+    .landmark-grid { grid-template-columns: 1fr; }
+    .landmark-card { min-height: 200px; }
     .section-heading { margin-bottom: 2rem; }
   }
 </style>

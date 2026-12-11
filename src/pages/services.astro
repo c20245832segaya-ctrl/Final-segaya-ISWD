@@ -1,0 +1,96 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const services = [
+  {
+    id: "strategy",
+    number: "01",
+    title: "Story & strategy",
+    description: "A clear point of view gives every creative decision a reason to exist. We help you find the heart of your story and make it meaningful to the people you want to reach.",
+    items: ["Discovery and research", "Audience and positioning", "Narrative and messaging"],
+  },
+  {
+    id: "identity",
+    number: "02",
+    title: "Identity & design",
+    description: "A flexible visual and verbal identity brings your story to life with care — building recognition while leaving space for the unexpected.",
+    items: ["Brand identity systems", "Art direction and design", "Guidelines and toolkits"],
+  },
+  {
+    id: "digital",
+    number: "03",
+    title: "Digital experiences",
+    description: "We shape welcoming digital spaces that make it easier to explore, learn, and feel part of the story — on every screen.",
+    items: ["Website strategy and design", "Accessible Astro development", "Content and experience design"],
+  },
+];
+---
+
+<BaseLayout
+  title="Services"
+  description="Explore Heritage Works services: story and strategy, identity and design, and thoughtful digital experiences."
+>
+  <section class="page-hero section-padding">
+    <div class="site-container page-hero-inner">
+      <p class="eyebrow">A thoughtful toolkit</p>
+      <h1 class="serif">From a first<br />question to a <em>lasting mark.</em></h1>
+      <p class="lede">We bring the right mix of thinking and making to help your story find its people — and stay with them.</p>
+      <a class="button" href="/contact">Tell us what you’re working on <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+  <section class="service-list section-padding">
+    <div class="site-container">
+      {services.map((service) => (
+        <article id={service.id} class="service-row">
+          <span class="service-number">{service.number}</span>
+          <div class="service-main">
+            <h2 class="serif">{service.title}</h2>
+            <p>{service.description}</p>
+          </div>
+          <ul>
+            {service.items.map((item) => <li>{item}</li>)}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="process section-padding">
+    <div class="site-container process-grid">
+      <div><p class="eyebrow">The process</p><h2 class="serif">Open minds.<br /><em>Clear steps.</em></h2></div>
+      <div class="process-steps">
+        <p><span>01</span><strong>Listen</strong> — we get to know your goals, people, and context.</p>
+        <p><span>02</span><strong>Explore</strong> — we turn insight into a shared direction.</p>
+        <p><span>03</span><strong>Make</strong> — we shape, test, and refine the work together.</p>
+        <p><span>04</span><strong>Grow</strong> — we hand over useful tools and stay in your corner.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero { background: var(--bg-alt); }
+  .page-hero-inner { padding-block: 1rem; }
+  .page-hero h1 { max-width: 880px; margin: 1.2rem 0; font-size: clamp(3.6rem, 8vw, 7rem); line-height: .97; letter-spacing: -.065em; }
+  .page-hero h1 em, h2 em { color: var(--accent); font-weight: 400; }
+  .lede { max-width: 590px; margin-bottom: 1.8rem; color: var(--text-muted); font-size: 1.1rem; }
+  .service-row { display: grid; grid-template-columns: 60px 1.2fr .8fr; gap: 2rem; padding-block: 2.5rem; border-bottom: 1px solid var(--border); scroll-margin-top: 2rem; }
+  .service-number { color: var(--accent); font-size: .75rem; letter-spacing: .1em; }
+  .service-main h2 { margin: -.55rem 0 .6rem; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.04em; }
+  .service-main p, .service-row li { color: var(--text-muted); }
+  .service-main p { max-width: 560px; margin: 0; }
+  .service-row ul { margin: 0; padding: 0; list-style: none; }
+  .service-row li { padding-block: .35rem; font-size: .9rem; }
+  .service-row li::before { margin-right: .55rem; color: var(--accent); content: "—"; }
+  .process { background: var(--bg-alt); }
+  .process-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .process h2 { margin: .8rem 0; font-size: clamp(3rem, 6vw, 5rem); line-height: 1; letter-spacing: -.055em; }
+  .process-steps p { padding-block: .85rem; border-bottom: 1px solid var(--border); color: var(--text-muted); }
+  .process-steps p:first-child { margin-top: 0; }
+  .process-steps span { display: inline-block; width: 2.7rem; color: var(--accent); font-size: .75rem; }
+  .process-steps strong { color: var(--text); }
+  @media (max-width: 700px) {
+    .service-row { grid-template-columns: 38px 1fr; gap: .6rem 1rem; }
+    .service-row ul { grid-column: 2; }
+    .process-grid { grid-template-columns: 1fr; gap: 1rem; }
+  }
+</style>

@@ -1,0 +1,73 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="About"
+  description="Meet Heritage Works, an independent creative studio connecting heritage, culture, and contemporary life."
+>
+  <section class="page-hero section-padding">
+    <div class="site-container page-hero-inner">
+      <p class="eyebrow">A studio for stories with roots</p>
+      <h1 class="serif">The past is not<br />behind us. It is <em>within us.</em></h1>
+      <p class="lede">We are a small, curious team helping organizations make their histories matter to the people shaping tomorrow.</p>
+    </div>
+  </section>
+  <section class="story section-padding">
+    <div class="site-container story-grid">
+      <div class="story-stamp" aria-hidden="true"><span>HW</span><small>Past / Present / Possible</small></div>
+      <div class="story-copy">
+        <p class="eyebrow">Why we do what we do</p>
+        <h2 class="serif">Memory makes<br />meaning <em>possible.</em></h2>
+        <p>Places, objects, and traditions carry more than facts. They hold the lives and ideas of the people who came before us. When those stories are shared with imagination and respect, they help people find a sense of belonging — and see new possibilities for what comes next.</p>
+        <p>Heritage Works brings strategy, design, and digital craft together to make those connections real. We listen first, work collaboratively, and stay attentive to the details that make a story feel human.</p>
+      </div>
+    </div>
+  </section>
+  <section class="principles section-padding">
+    <div class="site-container">
+      <p class="eyebrow">The way we work</p>
+      <h2 class="serif">Good work begins<br />with <em>good questions.</em></h2>
+      <div class="principle-grid">
+        <article><span>01</span><h3 class="serif">Listen closely</h3><p>We make time for the people, context, and quiet details that shape the whole story.</p></article>
+        <article><span>02</span><h3 class="serif">Make it together</h3><p>Our best work comes from shared ownership, open conversations, and generous collaboration.</p></article>
+        <article><span>03</span><h3 class="serif">Leave room to grow</h3><p>We create thoughtful foundations that can adapt as your community and story evolve.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="about-cta">
+    <div class="site-container cta-inner">
+      <p class="serif">Have a story<br />on your mind?</p>
+      <a class="button" href="/contact">Let’s talk <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero { background: var(--bg-alt); }
+  .page-hero-inner { padding-block: 1rem; }
+  .page-hero h1 { max-width: 900px; margin: 1.2rem 0; font-size: clamp(3.6rem, 8vw, 7rem); line-height: .97; letter-spacing: -.065em; }
+  .page-hero h1 em, h2 em { color: var(--accent); font-weight: 400; }
+  .lede { max-width: 590px; color: var(--text-muted); font-size: 1.1rem; }
+  .story-grid { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: 5rem; }
+  .story-stamp { display: flex; min-height: 340px; align-items: center; justify-content: center; flex-direction: column; gap: 1rem; background: var(--espresso); color: #fdfbf7; }
+  .story-stamp span { display: grid; width: 138px; aspect-ratio: 1; place-items: center; border: 1px solid #d4af37; border-radius: 50%; color: #d4af37; font-family: var(--font-display); font-size: 3.3rem; }
+  .story-stamp small { color: #d7c9b9; font-size: .65rem; letter-spacing: .16em; text-transform: uppercase; }
+  .story-copy h2, .principles h2 { margin: .7rem 0 1.2rem; font-size: clamp(2.8rem, 5vw, 4.6rem); line-height: 1; letter-spacing: -.055em; }
+  .story-copy > p:not(.eyebrow) { color: var(--text-muted); }
+  .principles { background: var(--bg-alt); }
+  .principle-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 3rem; }
+  .principle-grid article { padding: 1.5rem; border-top: 1px solid var(--border); }
+  .principle-grid article > span { color: var(--accent); font-size: .75rem; }
+  .principle-grid h3 { margin: 1.4rem 0 .6rem; font-size: 1.7rem; }
+  .principle-grid p { color: var(--text-muted); font-size: .92rem; }
+  .about-cta { padding-block: 2.5rem; background: var(--espresso); color: #fdfbf7; }
+  .cta-inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+  .cta-inner p { margin: 0; font-size: 2rem; line-height: 1.15; }
+  @media (max-width: 720px) {
+    .story-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .story-stamp { min-height: 250px; }
+    .principle-grid { grid-template-columns: 1fr; gap: .5rem; }
+  }
+  @media (max-width: 480px) { .cta-inner { align-items: flex-start; flex-direction: column; } }
+</style>
